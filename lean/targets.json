@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-072103-551E-song-lin-oriented-circulant-zero-transfer-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n$ be a positive integer with $n\\equiv 2\\pmod 4$, and let $G(\\mathbb Z_n,C)$ be a connected oriented circulant graph. For every $v\\in\\mathbb Z_n$, if zero transfer occurs between $v$ and $0$, then the representative of $v$ in $\\{0,\\ldots,n-1\\}$ is odd.",
+          "title": "Song and Lin’s Conjecture 4.1 on zero transfer parity in oriented circulant graphs",
+          "value": "The conjecture asks whether parity alone rules out zero transfer from the origin to an even vertex in every connected oriented circulant of order $2\\bmod 4$."
+        },
+        "zh": {
+          "statement": "设 $n$ 为满足 $n\\equiv 2\\pmod 4$ 的正整数，且 $G(\\mathbb Z_n,C)$ 为连通的定向循环图。对任意 $v\\in\\mathbb Z_n$，若 $v$ 与 $0$ 之间发生零传递，则 $v$ 在 $\\{0,\\ldots,n-1\\}$ 中的代表元为奇数。",
+          "title": "Song 与 Lin 猜想 4.1：定向循环图中零传递的奇偶性",
+          "value": "该猜想询问，阶数模 $4$ 余 $2$ 的连通定向循环图中，能否仅凭奇偶性排除原点与偶数顶点之间的零传递。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Xingkun Song",
+          "Huiqiu Lin"
+        ],
+        "locator": "§4, p. 16, Conjecture 4.1. The connectedness assumption and the graph definition are on pp. 7–8. The transition matrix and zero transfer are defined in §2, p. 3.",
+        "path": "README.md",
+        "prior_credit": "Xingkun Song and Huiqiu Lin posed Conjecture 4.1 in arXiv:2608.10643v1 and reported a search over connected oriented circulants of even order at most 20. The cited TrureTuring theorem refutes the full conjecture with a connected graph of order 30.",
+        "revision": "b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
+        "sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030"
+      },
+      "state": "preparing",
+      "target_digest": "13919c1e47142c77e22bae91204c714d52fe244d62e813330445d2fda115f2c2"
+    }
+  }
 }
