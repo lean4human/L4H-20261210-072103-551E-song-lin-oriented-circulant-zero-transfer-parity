@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be a positive integer with $n\\equiv 2\\pmod 4$",
+      "id": "order",
+      "lean_fragment": "∀ (n : ℕ) [NeZero n], n % 4 = 2 → ∀ C : Finset (ZMod n),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is an arc $a\\to b$ exactly when $b-a\\in C$.",
+      "id": "vertex-and-arc-domain",
+      "lean_fragment": "def SongLinZeroTransfer.Connected {n : ℕ} (C : Finset (ZMod n)) : Prop :=\n  (SimpleGraph.fromRel fun a b : ZMod n => b - a ∈ C).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The connection set satisfies $C\\subseteq\\mathbb Z_n\\setminus\\{0\\}$ and $C\\cap(-C)=\\varnothing$, where $-C=\\{-c:c\\in C\\}$.",
+      "id": "orientation",
+      "lean_fragment": "def SongLinZeroTransfer.Oriented {n : ℕ} (C : Finset (ZMod n)) : Prop :=\n  (0 : ZMod n) ∉ C ∧ ∀ c ∈ C, -c ∉ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Connectedness refers to the underlying undirected graph.",
+      "id": "underlying-connectedness",
+      "lean_fragment": "SongLinZeroTransfer.Oriented C → SongLinZeroTransfer.Connected C →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Hermitian adjacency matrix $H$ has entry $H_{a,b}=i$ if $b-a\\in C$, $H_{a,b}=-i$ if $a-b\\in C$, and $H_{a,b}=0$ otherwise.",
+      "id": "hermitian-adjacency",
+      "lean_fragment": "Matrix.of fun a b =>\n    if b - a ∈ C then Complex.I else if a - b ∈ C then -Complex.I else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The continuous-time transition matrix is $U(t)=\\exp(-itH)$.",
+      "id": "transition-matrix",
+      "lean_fragment": "  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  NormedSpace.exp (t • ((-Complex.I) • H))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Zero transfer between $v$ and $0$ means $U(t)_{v,0}=U(t)_{0,v}=0$ for every real $t\\ge 0$.",
+      "id": "zero-transfer",
+      "lean_fragment": "  ∀ t : ℝ, 0 ≤ t → propagator (hermAdj n C) t u v = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $v\\in\\mathbb Z_n$, if zero transfer occurs between $v$ and $0$, then the representative of $v$ in $\\{0,\\ldots,n-1\\}$ is odd.",
+      "id": "parity-implication",
+      "lean_fragment": "    ∀ v : ZMod n,\n      SongLinZeroTransfer.ZeroTransfer n C v 0 ∧\n        SongLinZeroTransfer.ZeroTransfer n C 0 v → Odd v.val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the universal implication using the directed difference relation, Hermitian adjacency, and the continuous-time matrix exponential. The cited TrureTuring declaration supplies a formal refutation using a connected circulant of order thirty.",
+      "credit": "Xingkun Song and Huiqiu Lin posed Conjecture 4.1 in arXiv:2608.10643v1 on 11 August 2026 and reported searches through order twenty. The formal refutation is credited to TrureTuring at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "Zero transfer asks whether a quantum-walk amplitude between two vertices stays zero at all nonnegative times. The conjecture proposes a parity obstruction throughout the connected oriented circulants of order two modulo four.",
+      "statement": "Let $n$ be a positive integer with $n\\equiv 2\\pmod 4$, and let $G(\\mathbb Z_n,C)$ be a connected oriented circulant graph. For every $v\\in\\mathbb Z_n$, if zero transfer occurs between $v$ and $0$, then the representative of $v$ in $\\{0,\\ldots,n-1\\}$ is odd.",
+      "title": "Song and Lin’s Conjecture 4.1 on zero transfer parity in oriented circulant graphs"
+    },
+    "zh": {
+      "contribution": "形式化目标以顶点差给出弧，以厄米邻接矩阵的连续时间矩阵指数定义转移，并写出对所有顶点的蕴含。引用的 TrureTuring 声明给出一个三十阶反例。",
+      "credit": "Xingkun Song 与 Huiqiu Lin 于 2026 年 8 月 11 日在 arXiv:2608.10643v1 提出猜想 4.1，并报告了截至二十阶的搜索。形式化否证归于 TrureTuring 项目，固定提交为 1161e97e2525bf5f234321685d4420c8c52f30a4。",
+      "motivation": "零传递问的是量子行走中两个顶点之间的转移振幅是否在所有非负时刻均为零。该猜想为阶数模四余二的所有连通定向循环图提出一个奇偶性限制。",
+      "statement": "设 $n$ 为满足 $n\\equiv 2\\pmod 4$ 的正整数，且 $G(\\mathbb Z_n,C)$ 为连通的定向循环图。对任意 $v\\in\\mathbb Z_n$，若 $v$ 与 $0$ 之间发生零传递，则 $v$ 在 $\\{0,\\ldots,n-1\\}$ 中的代表元为奇数。",
+      "title": "Song 与 Lin 猜想 4.1：定向循环图中零传递的奇偶性"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-072103-551E-song-lin-oriented-circulant-zero-transfer-parity",
+  "review_scope": {
+    "boundary_cases": "The congruence excludes order zero, and orientation rules out a connected graph at order two. At vertex zero the premise fails because U at time zero has diagonal entry one. Parity is well defined because n is even.",
+    "correspondence": {
+      "conclusion": "For every tested vertex with zero transfer to and from the origin, its canonical natural residue representative is odd.",
+      "correspondence": "The Lean binders and premises preserve the order, connection set and vertex quantifiers. The operation ZMod.val supplies the source representative and the two ZeroTransfer conjuncts express the paper’s between relation.",
+      "definitions": "Section 4, pp. 7–8, specifies the cyclic group, connection set and arc rule. Section 2, p. 3, specifies Hermitian adjacency, the matrix exponential and zero transfer.",
+      "hypotheses": "The order is positive and congruent to two modulo four. The connection set excludes zero and its own negatives, the underlying graph is connected, and the two transition entries must vanish at every nonnegative real time.",
+      "reviewer": "site-review-5sUFirCa5xkma2toE4_oZFIaf4Hwn3-h2IEgJolbRiU",
+      "scope": "The target is the full conjecture in §4, including the standing connectedness premise. The precise connection-set characterization requested in §5, p. 18, is a separate question.",
+      "source_statement": "Song and Lin, arXiv:2608.10643v1, §4, p. 16, Conjecture 4.1. The remark on the same page records that a general algebraic proof remained open in this version."
+    },
+    "dependencies": "The frozen target imports Mathlib for ZMod, Finset, SimpleGraph, complex matrices, and NormedSpace.exp in the L² operator norm. The proof submission separately imports the pinned TrureTuring refutation.",
+    "domains": "The order and canonical representatives are natural numbers, vertices and arc differences lie in ZMod n, the connection set is finite, times are real, and the transition matrix has complex entries.",
+    "nonvacuity": "Appendix A, p. 19, records the connected oriented circulant of order six with connection set {1} and zero transfer at vertex three. The pinned TrureTuring result supplies a connected example with an even zero-transfer vertex at order thirty.",
+    "preparer": "site-publication-b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
+    "reviewer": "site-review-5sUFirCa5xkma2toE4_oZFIaf4Hwn3-h2IEgJolbRiU",
+    "source_sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030",
+    "target_digest": "13919c1e47142c77e22bae91204c714d52fe244d62e813330445d2fda115f2c2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Xingkun Song",
+      "Huiqiu Lin"
+    ],
+    "locator": "§4, p. 16, Conjecture 4.1. The connectedness assumption and the graph definition are on pp. 7–8. The transition matrix and zero transfer are defined in §2, p. 3.",
+    "path": "README.md",
+    "prior_credit": "Xingkun Song and Huiqiu Lin posed Conjecture 4.1 in arXiv:2608.10643v1 and reported a search over connected oriented circulants of even order at most 20. The cited TrureTuring theorem refutes the full conjecture with a connected graph of order 30.",
+    "revision": "b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
+    "sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030"
+  },
+  "source_digest": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030",
+  "sources": {
+    "README.md": {
+      "sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped Matrix.Norms.L2Operator\n\n/-- Hermitian adjacency for arcs given by differences in the connection set. -/\ndef SongLinZeroTransfer.hermAdj (n : ℕ) (C : Finset (ZMod n)) :\n    Matrix (ZMod n) (ZMod n) ℂ :=\n  Matrix.of fun a b =>\n    if b - a ∈ C then Complex.I else if a - b ∈ C then -Complex.I else 0\n\n/-- The transition matrix for the Hermitian adjacency Hamiltonian. -/\nnoncomputable def SongLinZeroTransfer.propagator {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (H : Matrix ι ι ℂ) (t : ℝ) : Matrix ι ι ℂ :=\n  letI : NormedAddCommGroup (Matrix ι ι ℂ) := Matrix.instL2OpNormedAddCommGroup\n  letI : NormedSpace ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedSpace\n  letI : NormedRing (Matrix ι ι ℂ) := Matrix.instL2OpNormedRing\n  letI : NormedAlgebra ℂ (Matrix ι ι ℂ) := Matrix.instL2OpNormedAlgebra\n  NormedSpace.exp (t • ((-Complex.I) • H))\n\n/-- The transition entry vanishes at every nonnegative real time. -/\ndef SongLinZeroTransfer.ZeroTransfer (n : ℕ) [NeZero n]\n    (C : Finset (ZMod n)) (u v : ZMod n) : Prop :=\n  ∀ t : ℝ, 0 ≤ t → propagator (hermAdj n C) t u v = 0\n\ndef SongLinZeroTransfer.Oriented {n : ℕ} (C : Finset (ZMod n)) : Prop :=\n  (0 : ZMod n) ∉ C ∧ ∀ c ∈ C, -c ∉ C\n\ndef SongLinZeroTransfer.Connected {n : ℕ} (C : Finset (ZMod n)) : Prop :=\n  (SimpleGraph.fromRel fun a b : ZMod n => b - a ∈ C).Connected\n\n/-- Song and Lin, arXiv:2608.10643v1, Conjecture 4.1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) [NeZero n], n % 4 = 2 → ∀ C : Finset (ZMod n),\n    SongLinZeroTransfer.Oriented C → SongLinZeroTransfer.Connected C →\n    ∀ v : ZMod n,\n      SongLinZeroTransfer.ZeroTransfer n C v 0 ∧\n        SongLinZeroTransfer.ZeroTransfer n C 0 v → Odd v.val\n",
+    "state": "preparing",
+    "target_digest": "13919c1e47142c77e22bae91204c714d52fe244d62e813330445d2fda115f2c2"
+  },
+  "target_id": "proposition"
+}

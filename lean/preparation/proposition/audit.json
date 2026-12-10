@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Order zero has no NeZero instance and also has remainder zero. The least allowed order is two.",
+      "clause": "order",
+      "conclusion": "The order hypothesis leads to the implication about the parity of a zero-transfer vertex at that order.",
+      "definitions": "A natural number equipped with NeZero represents a positive integer, and Nat remainder gives the stated congruence.",
+      "dependencies": "The order binder determines ZMod n and supplies its finite vertex type for the transition matrix.",
+      "hypotheses": "The congruence is a premise on n and the connected and oriented graph premises still apply at that order.",
+      "nonvacuity": "Orders six and thirty meet the congruence and both have connected oriented circulants.",
+      "quantifiers": "The outer binder runs over every positive integer order before the graph and vertex are chosen.",
+      "scope_and_credit": "The order restriction comes from Song and Lin, Conjecture 4.1, p. 16. Their computational cutoff is part of the remark.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a equal to b the difference is zero. The orientation condition excludes zero so this pair has no arc.",
+      "clause": "vertex-and-arc-domain",
+      "conclusion": "The difference b minus a determines the forward arc in hermAdj and the relation supplied to SimpleGraph.fromRel.",
+      "definitions": "ZMod n is the additive group of residues. The directed relation contains a pair exactly when its difference lies in C.",
+      "dependencies": "The relation uses the subtraction and finite-set membership operations on ZMod n. Its undirected graph uses fromRel.",
+      "hypotheses": "The same directed difference test determines the oriented circulant in the adjacency and connectedness definitions.",
+      "nonvacuity": "For order six and connection set {1}, each vertex has the arc to its successor modulo six.",
+      "quantifiers": "Each finite connection set is universally quantified for each order. The arc test applies to every ordered vertex pair.",
+      "scope_and_credit": "Section 4, pp. 7–8, defines the additive group and the directed difference relation for the whole section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A self-inverse nonzero residue such as n/2 at even order would violate the second conjunct if included.",
+      "clause": "orientation",
+      "conclusion": "A connection set satisfying these premises has loopless arcs and forbids simultaneous arcs in opposite directions.",
+      "definitions": "The two conjuncts express exclusion of zero and disjointness from the image of C under additive negation.",
+      "dependencies": "The additive inverse in ZMod n is the group inverse denoted by C inverse on p. 8 of the paper.",
+      "hypotheses": "The positive order makes ZMod n finite, so Finset covers every subset admitted by the source.",
+      "nonvacuity": "The singleton {1} at order six satisfies both conjuncts since its negative residue is five.",
+      "quantifiers": "For each C the displayed condition tests every member c against the same connection set.",
+      "scope_and_credit": "The connection-set restrictions are from Song and Lin, pp. 7–8, and precede the conjecture involving these graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At order two the only oriented connection set is empty, so the underlying graph is disconnected.",
+      "clause": "underlying-connectedness",
+      "conclusion": "The implication about parity is available for every vertex once the same graph is oriented and connected.",
+      "definitions": "Connected uses SimpleGraph.fromRel, whose adjacency between distinct vertices accepts an arc in either direction.",
+      "dependencies": "The undirected reachability predicate in Mathlib is applied to the symmetrization of the directed difference relation.",
+      "hypotheses": "Connectedness is a standing hypothesis in §4 and is imposed along with orientation on the same connection set.",
+      "nonvacuity": "The directed six-cycle from connection set {1} has a connected underlying graph. The fixed witness is also connected.",
+      "quantifiers": "For each order and each connection set the theorem requires connectedness before quantifying over the tested vertex.",
+      "scope_and_credit": "Song and Lin assume connectedness in §4, p. 7. The underlying-graph reading also appears in the fixed TrureTuring archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal falls in the zero branch because zero is excluded. Exchanging off-diagonal indices conjugates the entry.",
+      "clause": "hermitian-adjacency",
+      "conclusion": "For the three allowed cases the Lean entry values are the Hermitian adjacency values specified in §2.",
+      "definitions": "The matrix is complex and uses the imaginary unit for a forward arc and its conjugate for the reverse arc.",
+      "dependencies": "Matrix.of constructs the matrix on ZMod n, and Complex.I and its negative encode the two orientations.",
+      "hypotheses": "An oriented graph has only directed arcs, with the two arc cases mutually exclusive by the orientation condition.",
+      "nonvacuity": "The order-six graph with C equal to {1} has H at (0,1) equal to i and H at (1,0) equal to minus i.",
+      "quantifiers": "The entry rule is a function of every ordered pair a and b in the same cyclic vertex group.",
+      "scope_and_credit": "The weights follow Song and Lin, §2, p. 3. Their Hermitian adjacency discussion credits Liu–Li and Guo–Mohar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At time zero the matrix argument is zero and the propagator is the identity, with diagonal entries equal to one.",
+      "clause": "transition-matrix",
+      "conclusion": "The matrix exponential has the sign and matrix argument in the source transition rule and is evaluated at both ordered pairs.",
+      "definitions": "Real scalar multiplication by t after multiplication by the complex scalar minus i gives the generator −itH.",
+      "dependencies": "The L² operator-norm matrix algebra realizes NormedSpace.exp as the convergent matrix series in §3, Eq. (3).",
+      "hypotheses": "The target supplies the finite cyclic vertex type, its decidable equality, and the matrix hermAdj n C.",
+      "nonvacuity": "For the oriented six-cycle the formula gives a defined, nonconstant evolution under its nonzero adjacency matrix.",
+      "quantifiers": "The propagator is defined for all real t and for a finite square complex matrix H.",
+      "scope_and_credit": "The transition convention is from Song and Lin, §2, p. 3. The TrureTuring source uses the same generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The endpoint t equal to zero is included. It makes the premise false at v equal to zero by the identity matrix.",
+      "clause": "zero-transfer",
+      "conclusion": "The Lean premise holds exactly when the entries at (v,0) and (0,v) are both zero throughout the time interval.",
+      "definitions": "ZeroTransfer is the identically vanishing matrix entry in one direction. The conjunction combines both ordered pairs.",
+      "dependencies": "The time condition uses the matrix exponential and entry evaluation. The reciprocity justification uses its Taylor coefficients and Hermitian powers.",
+      "hypotheses": "The paper uses between in §2 and Conjecture 4.1. Lemma 3.1 and Hermitian matrix powers justify reciprocity for the full time condition.",
+      "nonvacuity": "Appendix A, p. 19, lists zero transfer at vertex three for the order-six circulant with C equal to {1}.",
+      "quantifiers": "For each v, each ordered-pair vanishing condition quantifies over every nonnegative real t. The target requires both conditions.",
+      "scope_and_credit": "The zero-transfer notion comes from Song and Lin, §2, p. 3. The justification uses their Lemma 3.1 on pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The allowed order is even, so other integer representatives differ by an even number and have the same parity.",
+      "clause": "parity-implication",
+      "conclusion": "The direction is from zero transfer to oddness of that vertex. The target is exactly the positive universal conjecture.",
+      "definitions": "The representative v.val is the least nonnegative natural representative in the stated interval. Odd tests its ordinary parity.",
+      "dependencies": "The conclusion uses ZMod.val and natural Odd, while the premise uses the two instances of the same ZeroTransfer definition.",
+      "hypotheses": "The premise combines the two vanishing entries and belongs under the residue, orientation, and connectedness hypotheses.",
+      "nonvacuity": "The source reports an odd zero-transfer vertex at order six. The fixed result supplies an even one at order thirty.",
+      "quantifiers": "The innermost binder quantifies over every residue-class vertex for the given order and connection set.",
+      "scope_and_credit": "Song and Lin posed the implication in Conjecture 4.1. TrureTuring supplies the independent refutation cited in Solution.lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fb37fcb8e81145092604afce5762b3c22e6bc0e34b4c60a1baa8fee6d26696a2",
+  "repository": "lean4human/L4H-20261210-072103-551E-song-lin-oriented-circulant-zero-transfer-parity",
+  "reviewer_operation": "site-review-5sUFirCa5xkma2toE4_oZFIaf4Hwn3-h2IEgJolbRiU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete requested statement is Conjecture 4.1 on p. 16 with the standing connectedness assumption and the oriented Cayley graph definition on pp. 7–8. Section 2, p. 3, fixes the matrix, sign of the propagator and time domain. The manuscript and Lean fragments account for each of these conditions and the precise oddness conclusion. Section 2 uses between for the reciprocal relation. This follows rigorously from Lemma 3.1 and the Hermitian powers: a zero entry in every positive power gives zero conjugate entries in the opposite direction. The time-zero identity excludes the diagonal. The observed bound of twenty belongs to the supporting computation, and the separate question on p. 18 concerns reduced residue systems.",
+  "source_digest": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030",
+  "target_id": "proposition"
+}
