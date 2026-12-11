@@ -24,6 +24,30 @@
           "value": "该猜想询问，阶数模 $4$ 余 $2$ 的连通定向循环图中，能否仅凭奇偶性排除原点与偶数顶点之间的零传递。"
         }
       },
+      "review": {
+        "boundary_cases": "The congruence excludes order zero, and orientation rules out a connected graph at order two. At vertex zero the premise fails because U at time zero has diagonal entry one. Parity is well defined because n is even.",
+        "correspondence": {
+          "conclusion": "For every tested vertex with zero transfer to and from the origin, its canonical natural residue representative is odd.",
+          "correspondence": "The Lean binders and premises preserve the order, connection set and vertex quantifiers. The operation ZMod.val supplies the source representative and the two ZeroTransfer conjuncts express the paper’s between relation.",
+          "definitions": "Section 4, pp. 7–8, specifies the cyclic group, connection set and arc rule. Section 2, p. 3, specifies Hermitian adjacency, the matrix exponential and zero transfer.",
+          "hypotheses": "The order is positive and congruent to two modulo four. The connection set excludes zero and its own negatives, the underlying graph is connected, and the two transition entries must vanish at every nonnegative real time.",
+          "reviewer": "site-review-5sUFirCa5xkma2toE4_oZFIaf4Hwn3-h2IEgJolbRiU",
+          "scope": "The target is the full conjecture in §4, including the standing connectedness premise. The precise connection-set characterization requested in §5, p. 18, is a separate question.",
+          "source_statement": "Song and Lin, arXiv:2608.10643v1, §4, p. 16, Conjecture 4.1. The remark on the same page records that a general algebraic proof remained open in this version."
+        },
+        "dependencies": "The frozen target imports Mathlib for ZMod, Finset, SimpleGraph, complex matrices, and NormedSpace.exp in the L² operator norm. The proof submission separately imports the pinned TrureTuring refutation.",
+        "domains": "The order and canonical representatives are natural numbers, vertices and arc differences lie in ZMod n, the connection set is finite, times are real, and the transition matrix has complex entries.",
+        "evidence": {
+          "audit_sha256": "14fb6dfd83ccb822dd68d8848aa7d8282bb8094d81f0a8dacb7bf02d650aba6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fb37fcb8e81145092604afce5762b3c22e6bc0e34b4c60a1baa8fee6d26696a2"
+        },
+        "nonvacuity": "Appendix A, p. 19, records the connected oriented circulant of order six with connection set {1} and zero transfer at vertex three. The pinned TrureTuring result supplies a connected example with an even zero-transfer vertex at order thirty.",
+        "preparer": "site-publication-b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
+        "reviewer": "site-review-5sUFirCa5xkma2toE4_oZFIaf4Hwn3-h2IEgJolbRiU",
+        "source_sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030",
+        "target_digest": "13919c1e47142c77e22bae91204c714d52fe244d62e813330445d2fda115f2c2"
+      },
       "source": {
         "authors": [
           "Xingkun Song",
@@ -35,7 +59,7 @@
         "revision": "b2b2fd95e4b3fd7f65fe07b478812c2ce36523d9",
         "sha256": "eca182430938f91948e5aef54b7ac624b7f6a4b9c27e7a453179f24e6a62d030"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13919c1e47142c77e22bae91204c714d52fe244d62e813330445d2fda115f2c2"
     }
   }
